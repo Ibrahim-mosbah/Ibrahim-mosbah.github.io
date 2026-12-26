@@ -1,191 +1,719 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ibrahim Mosbah | AI Engineer Portfolio</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@300;400;600;700&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ibrahim Mosbah — Applied AI &amp; Machine Learning Developer</title>
+  <meta name="description" content="Applied AI & Machine Learning Developer specializing in NLP, Arabic Transformers, LLMs, and RAG systems. Trained across ITI, DEPI, and NTI; NVIDIA DLI & Oracle Cloud Certified." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="bg-glow bg-glow-2"></div>
-    
-    <nav class="navbar">
-        <div class="container nav-content">
-            <div class="logo">&gt;_ibrahim<span class="blink">_</span></div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">IM</span>
+        <span>Ibrahim Mosbah</span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#capabilities">What I Build</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#credentials">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Switch Light / Dark Mode">
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg id="sunIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm">Let's Talk</a>
+        <button class="icon-btn mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="top">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="status-pill">
+            <span class="status-dot"></span>
+            Open to AI / ML Internships &amp; Freelance Projects
+          </div>
+          <h1 class="hero-title">
+            Engineering Applied AI.<br />
+            <span class="highlight">From Models to Production.</span>
+          </h1>
+          <p class="hero-subtitle">
+            I'm <strong>Ibrahim Mosbah</strong>, an Applied AI &amp; Machine Learning Developer focused on building practical NLP, Arabic Transformer, LLM, and RAG systems — turning raw data and research models into reliable, deployed applications.
+          </p>
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Selected Work &rarr;</a>
+            <a href="assets/Ibrahim_Mosbah_AI_CV.pdf" target="_blank" rel="noopener" class="btn btn-secondary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download CV (PDF)
+            </a>
+          </div>
+          <div class="hero-socials">
+            <a href="https://github.com/Ibrahim-mosbah" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.93c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+              GitHub
+            </a>
+            <a href="https://www.linkedin.com/in/ibrahimmosbah" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              LinkedIn
+            </a>
+            <a href="mailto:ibrahim.mosbah77@gmail.com">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              ibrahim.mosbah77@gmail.com
+            </a>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="portrait-wrap">
+            <img src="assets/profile.jpg" alt="Ibrahim Mosbah — Applied AI & Machine Learning Developer" />
+          </div>
+          <div class="profile-meta-top">
+            <div>
+              <div class="profile-name">Ibrahim Mosbah</div>
+              <div class="profile-loc">Cairo, Egypt &bull; Remote Worldwide</div>
+            </div>
+            <span class="metric-pill">CS &amp; AI</span>
+          </div>
+          <div class="profile-tags">
+            <span class="mini-tag">ITI Level 02</span>
+            <span class="mini-tag">DEPI Microsoft ML</span>
+            <span class="mini-tag">NTI ML</span>
+            <span class="mini-tag">NVIDIA DLI</span>
+            <span class="mini-tag">Oracle Cloud AI</span>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Impact KPI Strip -->
+      <div class="stats-strip reveal">
+        <div class="stat-card">
+          <div class="stat-val">275+ hrs</div>
+          <div class="stat-label">Intensive AI &amp; ML Training</div>
+          <div class="stat-sub">ITI &bull; DEPI &bull; NTI Programs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">99.03%</div>
+          <div class="stat-label">SMS Spam Classification</div>
+          <div class="stat-sub">Word + Char TF-IDF (0.978 F1)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">82.3%</div>
+          <div class="stat-label">Fine-Tuned AraBERTv02</div>
+          <div class="stat-sub">8,378 Arabic News Articles (AMP)</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-val">~258 MB</div>
+          <div class="stat-label">Quantized ONNX Deployment</div>
+          <div class="stat-sub">ResuMatch AI (671 MB &rarr; 258 MB)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== WHAT I BUILD ==================== -->
+  <section class="section" id="capabilities">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Capabilities</div>
+          <h2 class="section-title">What I Build</h2>
+          <p class="section-desc">End-to-end applied AI systems engineered for real accuracy, data privacy, and clean deployment.</p>
+        </div>
+      </div>
+
+      <div class="cap-grid">
+        <div class="cap-card reveal">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3>LLMs, RAG &amp; AI Assistants</h3>
+          <p>Grounded document Q&amp;A assistants with strict zero-hallucination refusal using Ollama (Llama 3.2), BERT-SQuAD2, and prompt engineering.</p>
+        </div>
+
+        <div class="cap-card reveal">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          </div>
+          <h3>Arabic &amp; English NLP</h3>
+          <p>Fine-tuning AraBERTv02 &amp; CAMeLBERT for classification, POS/NER, sentiment ensembles, and Topic Modeling (LDA, LSA, NMF).</p>
+        </div>
+
+        <div class="cap-card reveal">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <h3>Machine Learning Pipelines</h3>
+          <p>Leak-free Scikit-Learn pipelines, SMOTE imbalanced learning, GridSearchCV tuning, and quantized ONNX optimization for lightweight inference.</p>
+        </div>
+
+        <div class="cap-card reveal">
+          <div class="cap-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3>AI Web Apps &amp; Automation</h3>
+          <p>Deploying ML models as interactive Streamlit web apps and cloud services (Render, Azure AI), plus Python data automation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROJECTS ==================== -->
+  <section class="section section-alt" id="projects">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Selected Work</div>
+          <h2 class="section-title">Featured Projects</h2>
+          <p class="section-desc">Real, reproducible engineering work spanning graduation platforms, Arabic Transformers, local RAG, and classical ML.</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Project categories">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="llm">LLMs &amp; RAG</button>
+          <button class="filter-btn" data-filter="nlp">NLP &amp; Arabic AI</button>
+          <button class="filter-btn" data-filter="ml">Machine Learning</button>
+          <button class="filter-btn" data-filter="systems">Systems &amp; IoT</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- 1. ResuMatch AI (Featured Flagship) -->
+        <article class="project-card featured reveal" data-category="nlp ml">
+          <div class="project-media">
+            <img src="assets/resumatch_thumb.jpg" alt="ResuMatch AI — NLP Resume-to-Job Matching Platform" />
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-top-row">
+                <span class="project-badge">DEPI Graduation Project</span>
+                <span class="metric-pill">74.74% Acc &bull; 0.0% ONNX Drift</span>
+              </div>
+              <h3>ResuMatch AI — Intelligent Resume-to-Job Matching Platform</h3>
+              <p>
+                Built collaboratively with a 5-member team (DEPI &times; eyouth, Microsoft ML Engineer track). Parses PDF resumes client-side via PDF.js (zero server storage), ranks matching roles, and classifies fit into 3 tiers using TF-IDF, quantized uint8 ONNX SBERT (all-MiniLM-L6-v2), and a custom LinearSVC V3 trained on 51,600 pairs (74.32% Weighted F1 on 3,100 double-holdout pairs). Reduced container RAM from 671 MB to ~258 MB for live cloud deployment on Render, with ResuBot and Live Global Remote Jobs (Jobicy API).
+              </p>
+              <div class="tech-stack">
+                <span class="tech-pill">ONNX SBERT (uint8)</span>
+                <span class="tech-pill">LinearSVC V3</span>
+                <span class="tech-pill">TF-IDF</span>
+                <span class="tech-pill">PDF.js</span>
+                <span class="tech-pill">Jobicy API</span>
+                <span class="tech-pill">Render</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://resumatch-ai-experimental.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo &nearr;</a>
+              <a href="https://github.com/mazen-wagih-selim/ResuMatch-AI" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Team GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Arabic News NLP Pipeline -->
+        <article class="project-card reveal" data-category="nlp">
+          <div class="project-body">
+            <div>
+              <div class="project-top-row">
+                <span class="project-badge">ITI Applied AI (Level 02)</span>
+                <span class="metric-pill">82.3% AraBERTv02 &bull; 0.77 Cv</span>
+              </div>
+              <h3>End-to-End Arabic News NLP Pipeline</h3>
+              <p>
+                Full Arabic NLP lifecycle on 8,378 Arabic news articles: custom Arabic normalization, RTL N-gram analytics, CAMeLBERT-MSA POS tagging &amp; NER, 3-model sentiment ensemble (CAMeLBERT-DA/Mix, XLM-RoBERTa), NMF topic modeling (0.77 Cv coherence), and GPU fine-tuned AraBERTv02 with PyTorch AMP (float16) achieving 82.3% test accuracy (peak 82.6%), beating tuned Linear SVM (80.8%).
+              </p>
+              <div class="tech-stack">
+                <span class="tech-pill">PyTorch AMP</span>
+                <span class="tech-pill">AraBERTv02</span>
+                <span class="tech-pill">CAMeLBERT</span>
+                <span class="tech-pill">NMF / LDA</span>
+                <span class="tech-pill">Scikit-Learn</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Ibrahim-mosbah/ITI-Applied-AI-Development-Level02/tree/main/Task-06-ML-Classification-and-Arabic-NLP" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. LearnHub AI Assistant (RAG vs BERT QA) -->
+        <article class="project-card reveal" data-category="llm nlp">
+          <div class="project-body">
+            <div>
+              <div class="project-top-row">
+                <span class="project-badge">LLMs &amp; RAG</span>
+                <span class="metric-pill">Zero-Hallucination Refusal</span>
+              </div>
+              <h3>LearnHub AI Support Assistant (BERT QA vs. Local RAG)</h3>
+              <p>
+                Engineered and benchmarked a multi-component AI assistant pairing a sentence-level retriever (top-k=3) with local Ollama (llama3.2:3b, temperature=0) for strict out-of-scope refusal, evaluated head-to-head against BERT-base-cased-SQuAD2 extractive QA across accuracy and latency, plus XLNet (SST-2) sentiment analysis with 0.85 confidence gating.
+              </p>
+              <div class="tech-stack">
+                <span class="tech-pill">Ollama (Llama 3.2)</span>
+                <span class="tech-pill">BERT-SQuAD2</span>
+                <span class="tech-pill">XLNet</span>
+                <span class="tech-pill">RAG Pipeline</span>
+                <span class="tech-pill">Hugging Face</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Ibrahim-mosbah/ITI-Applied-AI-Development-Level02/tree/main/Task-07-LLMs-and-RAG-Pipeline" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. ITI Applied AI Full 7-Task Portfolio -->
+        <article class="project-card reveal" data-category="nlp ml llm">
+          <div class="project-media" style="max-height: 200px;">
+            <img src="assets/iti_banner.jpg" alt="ITI Applied AI Development Level 02 Portfolio" />
+          </div>
+          <div class="project-body">
+            <div>
+              <div class="project-top-row">
+                <span class="project-badge">ITI Portfolio (7 Tasks)</span>
+                <span class="metric-pill">99.03% Spam Acc</span>
+              </div>
+              <h3>ITI Applied AI Suite: Spam ML &amp; Topic Modeling</h3>
+              <p>
+                Complete 7-task repository from ITI Zagazig (120 hrs): Python OOP &amp; Advanced Python, SMS Spam classification with Word + Character TF-IDF achieving 99.03% accuracy (0.978 Macro F1), and BBC News Topic Modeling comparing LDA vs. LSA across k=2..15 with Cv Coherence heatmaps.
+              </p>
+              <div class="tech-stack">
+                <span class="tech-pill">Python OOP</span>
+                <span class="tech-pill">TF-IDF</span>
+                <span class="tech-pill">Gensim</span>
+                <span class="tech-pill">NLTK</span>
+                <span class="tech-pill">Seaborn</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Ibrahim-mosbah/ITI-Applied-AI-Development-Level02" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Full Repository &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. European Football Match Prediction -->
+        <article class="project-card reveal" data-category="ml">
+          <div class="project-body">
+            <div>
+              <div class="project-top-row">
+                <span class="project-badge">End-to-End ML App</span>
+                <span class="metric-pill">74.71% Test Acc &bull; 8 Models</span>
+              </div>
+              <h3>European Football Match Prediction Web App</h3>
+              <p>
+                Built an end-to-end supervised ML pipeline preventing data leakage through strict feature filtering and train/test separation with SMOTE balancing. Evaluated 8 classification models, selected Logistic Regression via cross-validation ROC-AUC achieving 74.71% test accuracy, and deployed an interactive 5-tab Streamlit web app.
+              </p>
+              <div class="tech-stack">
+                <span class="tech-pill">Scikit-Learn</span>
+                <span class="tech-pill">SMOTE</span>
+                <span class="tech-pill">GridSearchCV</span>
+                <span class="tech-pill">Streamlit</span>
+                <span class="tech-pill">Pandas</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Ibrahim-mosbah/European-Football-Match-Prediction" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Credit Card Fraud & NTI ML Suite -->
+        <article class="project-card reveal" data-category="ml">
+          <div class="project-body">
+            <div>
+              <div class="project-top-row">
+                <span class="project-badge">NTI Creativa (10 Tasks)</span>
+                <span class="metric-pill">Imbalanced Learning</span>
+              </div>
+              <h3>Credit Card Fraud &amp; Supervised ML Pipelines</h3>
+              <p>
+                Systematic imbalanced-learning benchmark on credit card fraud comparing SMOTE, RandomOverSampler, RandomUnderSampler, and TomekLinks inside leak-free preprocessing pipelines — alongside 9 modular NTI pipelines covering Customer Churn, FIFA 19 SVM, Drug Classification, and Taxi Pricing.
+              </p>
+              <div class="tech-stack">
+                <span class="tech-pill">Imbalanced-Learn</span>
+                <span class="tech-pill">ColumnTransformer</span>
+                <span class="tech-pill">StratifiedKFold</span>
+                <span class="tech-pill">Python</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Ibrahim-mosbah/Machine-Learning/tree/main/Task-09-Imbalanced-Data-Credit-Card-Fraud" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Fraud Notebook</a>
+              <a href="https://github.com/Ibrahim-mosbah/Machine-Learning" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">All NTI Tasks &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Smart Greenhouse IoT -->
+        <article class="project-card reveal" data-category="systems">
+          <div class="project-body">
+            <div>
+              <div class="project-top-row">
+                <span class="project-badge">Embedded &amp; IoT</span>
+                <span class="metric-pill">Hybrid Cloud</span>
+              </div>
+              <h3>Cloud-Connected Smart Greenhouse IoT</h3>
+              <p>
+                Automated ESP32 greenhouse monitoring and actuation system simulated in Wokwi with hybrid cloud telemetry (Blynk IoT + ThingSpeak), Auto/Manual control modes, and edge safety interlocks.
+              </p>
+              <div class="tech-stack">
+                <span class="tech-pill">C++</span>
+                <span class="tech-pill">ESP32</span>
+                <span class="tech-pill">Blynk IoT</span>
+                <span class="tech-pill">ThingSpeak</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Ibrahim-mosbah/smart-greenhouse-iot" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. C++ Audio Signal Processor -->
+        <article class="project-card reveal" data-category="systems">
+          <div class="project-body">
+            <div>
+              <div class="project-top-row">
+                <span class="project-badge">Core Systems</span>
+                <span class="metric-pill">2&#9733; on GitHub</span>
+              </div>
+              <h3>C++ Real-Time Audio Signal Processor</h3>
+              <p>
+                High-performance C++ audio playback and signal processing engine engineered from scratch using custom Queues, Circular Buffers, and Linked Lists for low-latency real-time audio management.
+              </p>
+              <div class="tech-stack">
+                <span class="tech-pill">C++</span>
+                <span class="tech-pill">Data Structures</span>
+                <span class="tech-pill">Audio Buffers</span>
+                <span class="tech-pill">OOP</span>
+              </div>
+            </div>
+            <div class="project-links">
+              <a href="https://github.com/Ibrahim-mosbah/Audio-project" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIENCE & EDUCATION ==================== -->
+  <section class="section" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Journey</div>
+          <h2 class="section-title">Technical Experience &amp; Training</h2>
+          <p class="section-desc">Structured, hands-on engineering tracks alongside my Computer Science &amp; AI degree.</p>
+        </div>
+      </div>
+
+      <div class="exp-layout">
+        <div class="timeline">
+          <div class="timeline-card reveal">
+            <div class="timeline-head">
+              <div>
+                <div class="timeline-role">Applied AI Development Trainee (Level 02 — 120 hrs)</div>
+                <div class="timeline-org">Information Technology Institute (ITI) — Zagazig Branch</div>
+              </div>
+              <span class="timeline-date">Oct 2026 – Nov 2026</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Completed 7 end-to-end tasks covering Python OOP/Advanced Python, Computer Vision (Pretrained Models &amp; YOLO), NLP, Topic Modeling, Arabic NLP, LLMs, and RAG.</li>
+              <li>Built Word + Char TF-IDF SMS Spam pipelines (99.03% accuracy, 0.978 Macro F1), GPU fine-tuned AraBERTv02 (82.3% accuracy), and a grounded local RAG assistant with Ollama Llama 3.2.</li>
             </ul>
-            <div class="nav-controls">
-                <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark/Light Mode">
-                    <i class="fas fa-sun"></i>
-                </button>
-                <div class="hamburger">
-                    <i class="fas fa-bars"></i>
-                </div>
+          </div>
+
+          <div class="timeline-card reveal">
+            <div class="timeline-head">
+              <div>
+                <div class="timeline-role">AI &amp; Data Science Trainee (Microsoft ML Engineer Track)</div>
+                <div class="timeline-org">Digital Egypt Pioneers Initiative (DEPI) — MCIT</div>
+              </div>
+              <span class="timeline-date">Jul 2026 – Dec 2026</span>
             </div>
+            <ul class="timeline-list">
+              <li>Built end-to-end ML &amp; Deep Learning workflows, NLP attention/Transformer models, and deployed prototypes on Microsoft Azure AI with MLflow experiment tracking.</li>
+              <li>Co-developed and cloud-deployed the <strong>ResuMatch AI</strong> graduation platform with a 5-member team using quantized uint8 ONNX SBERT and LinearSVC V3.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-card reveal">
+            <div class="timeline-head">
+              <div>
+                <div class="timeline-role">Machine Learning Trainee (120 hrs)</div>
+                <div class="timeline-org">National Telecommunication Institute (NTI) — Creativa Zagazig</div>
+              </div>
+              <span class="timeline-date">Apr 2026 – Jul 2026</span>
+            </div>
+            <ul class="timeline-list">
+              <li>Delivered 12 applied predictive-modeling pipelines using ColumnTransformer, SelectKBest, 5-fold GridSearchCV hyperparameter tuning, and imbalanced learning (SMOTE, TomekLinks).</li>
+            </ul>
+          </div>
         </div>
-    </nav>
 
-    <main>
-        <section id="hero" class="hero">
-            <div class="container hero-content">
-                <div class="hero-text fade-in-up">
-                    <p class="greeting">Hello, world! I am</p>
-                    <h1 class="glitch" data-text="Ibrahim Mosbah">Ibrahim Mosbah</h1>
-                    <h2 class="role"><span class="typewriter"></span></h2>
-                    <p class="location"><i class="fas fa-location-dot"></i> Al-Gamaylah, Abu Hammad, Al Sharqia</p>
-                    <div class="cta-group">
-                        <a href="#contact" class="btn btn-primary">Get in Touch</a>
-                        <a href="#projects" class="btn btn-secondary">View Work</a>
-                    </div>
-                </div>
-                <div class="hero-image fade-in-up" style="animation-delay: 0.3s;">
-                    <div class="image-wrapper">
-                        <img src="https://github.com/Ibrahim-mosbah.png" alt="Ibrahim Mosbah">
-                    </div>
-                </div>
-            </div>
-        </section>
+        <aside class="edu-card reveal">
+          <div class="edu-block">
+            <div class="eyebrow">Education</div>
+            <h4>B.Sc. in Computer Science &amp; Artificial Intelligence</h4>
+            <p><strong>Zagazig National University</strong><br />Oct 2024 – Jul 2028 (Expected)</p>
+          </div>
+          <div class="edu-block">
+            <div class="eyebrow">Leadership</div>
+            <h4>Tahya Misr Student Union</h4>
+            <p>Training &amp; Development Volunteer — recognized with the <strong>"Best Member" Award</strong> for initiative and teamwork.</p>
+          </div>
+          <div class="edu-block">
+            <div class="eyebrow">Problem Solving</div>
+            <h4>Competitive Programming</h4>
+            <p>Active algorithmic problem solver on <strong>Codeforces</strong> with strong foundations in C++, Data Structures, and Algorithms.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
 
-        <section id="about" class="about section-padding">
-            <div class="container">
-                <h2 class="section-title">01. <span class="title-text">About Me</span></h2>
-                <div class="about-grid">
-                    <div class="about-text glass-card fade-in-scroll">
-                        <p>My name is Ibrahim Mosbah, a 2nd-year Computer Science and Artificial Intelligence student at Zagazig National University. I am deeply passionate about solving complex programming problems and building intelligent systems that make a tangible impact.</p>
-                        <p>I focus my technical expertise on <strong>Python and C++ development</strong>, with a solid foundation in Data Structures and Algorithms. I hold an <strong>Oracle Cloud Infrastructure 2025 Generative AI Professional certification</strong>. For me, programming is about building efficient and optimized solutions.</p>
-                        <p>Beyond the technical realm, I believe in leadership and teamwork. Being recognized as the "Best Member" in the Tahya Misr Student Union is a testament to my commitment to driving positive results within a team. I am currently seeking opportunities to apply my AI knowledge to innovative, real-world projects.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="skills section-padding">
-            <div class="container">
-                <h2 class="section-title">02. <span class="title-text">Technical Skills</span></h2>
-                <div class="skills-grid">
-                    <div class="skill-category glass-card fade-in-scroll">
-                        <h3><i class="fas fa-code"></i> Programming</h3>
-                        <div class="skill-tags"><span class="tag">C++</span><span class="tag">Python</span><span class="tag">Java</span></div>
-                    </div>
-                    <div class="skill-category glass-card fade-in-scroll" style="transition-delay: 0.1s;">
-                        <h3><i class="fas fa-laptop-code"></i> Computer Science</h3>
-                        <div class="skill-tags"><span class="tag">Data Structures</span><span class="tag">Algorithms</span><span class="tag">OOP</span><span class="tag">Computer Architecture</span><span class="tag">Assembly 8086</span></div>
-                    </div>
-                    <div class="skill-category glass-card fade-in-scroll" style="transition-delay: 0.2s;">
-                        <h3><i class="fas fa-brain"></i> AI & Data Science</h3>
-                        <div class="skill-tags"><span class="tag">AI Fundamentals</span><span class="tag">Generative AI</span><span class="tag">Data Science</span><span class="tag">Statistics & Probability</span></div>
-                    </div>
-                    <div class="skill-category glass-card fade-in-scroll" style="transition-delay: 0.3s;">
-                        <h3><i class="fas fa-toolbox"></i> Tools & Cloud</h3>
-                        <div class="skill-tags"><span class="tag">Linux CLI</span><span class="tag">Bash</span><span class="tag">Git</span><span class="tag">VS Code</span><span class="tag">Microsoft Azure</span><span class="tag">OCI</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="experience" class="experience section-padding">
-            <div class="container">
-                <h2 class="section-title">03. <span class="title-text">Experience & Extracurriculars</span></h2>
-                <div class="timeline">
-                    <div class="timeline-item fade-in-scroll">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content glass-card hover-glow">
-                            <div class="timeline-header">
-                                <h3>Machine Learning Intern</h3>
-                                <span class="date">March 2026 – Present</span>
-                            </div>
-                            <p class="company">UneeQ Interns</p>
-                        </div>
-                    </div>
-                    <div class="timeline-item fade-in-scroll">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content glass-card hover-glow">
-                            <div class="timeline-header">
-                                <h3>Training & Development Volunteer</h3>
-                                <span class="date">December 2025</span>
-                            </div>
-                            <p class="company">Tahya Misr Student Union</p>
-                            <div class="achievement"><i class="fas fa-trophy"></i> Awarded "Best Member"</div>
-                        </div>
-                    </div>
-                    <div class="timeline-item fade-in-scroll">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-content glass-card hover-glow">
-                            <div class="timeline-header">
-                                <h3>Data Entry Specialist</h3>
-                                <span class="date">November 2025</span>
-                            </div>
-                            <p class="company">Hi-Phone</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="projects" class="projects section-padding">
-            <div class="container">
-                <h2 class="section-title">04. <span class="title-text">Projects</span></h2>
-                <div class="projects-grid">
-                    <div class="project-card glass-card fade-in-scroll">
-                        <div class="project-content">
-                            <div class="project-header">
-                                <div class="project-icon"><i class="fas fa-wave-square"></i></div>
-                                <div class="project-links"><a href="https://github.com/Ibrahim-mosbah" title="GitHub Repository"><i class="fab fa-github"></i></a></div>
-                            </div>
-                            <h3>Audio Signal Processor</h3>
-                            <p class="project-overview">A high-performance C++ application designed for real-time audio signal management and memory-efficient processing.</p>
-                            <div class="project-features">
-                                <ul>
-                                    <li>Applied advanced data structures (Queues, Buffers) for seamless audio streaming.</li>
-                                    <li>Implemented Linked Lists for dynamic effect chaining.</li>
-                                    <li>Utilized Trees/Graphs for complex frequency analysis.</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div class="project-tech"><span>C++ (C++23/26)</span><span>Adv. Data Structures</span><span>Visual Studio 2026</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contact" class="contact section-padding">
-            <div class="container">
-                <h2 class="section-title">05. <span class="title-text">Contact</span></h2>
-                <div class="contact-content glass-card fade-in-scroll">
-                    <h3>Let's Build Something Impactful</h3>
-                    <p>I am actively seeking opportunities to apply my AI knowledge and programming skills to innovative, real-world projects. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
-                    <div class="contact-info-list">
-                        <div class="contact-item"><i class="fas fa-envelope"></i><a href="mailto:csqr0601@gmail.com">csqr0601@gmail.com</a></div>
-                        <div class="contact-item"><i class="fab fa-linkedin-in"></i><a href="https://www.linkedin.com/in/ibrahimmosbah" target="_blank">linkedin/ibrahimmosbah</a></div>
-                        <div class="contact-item"><i class="fab fa-github"></i><a href="https://github.com/Ibrahim-mosbah" target="_blank">github/Ibrahim-mosbah</a></div>
-                        <div class="contact-item"><i class="fas fa-location-dot"></i><span>Al-Gamaylah, Abu Hammad</span></div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container">
-            <div class="social-links footer-socials">
-                <a href="mailto:csqr0601@gmail.com"><i class="fas fa-envelope"></i></a>
-                <a href="https://www.linkedin.com/in/ibrahimmosbah" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/Ibrahim-mosbah" target="_blank"><i class="fab fa-github"></i></a>
-            </div>
-            <p>&copy; 2026 Ibrahim Mosbah.</p>
+  <!-- ==================== SKILLS ==================== -->
+  <section class="section section-alt" id="skills">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Tech Stack</div>
+          <h2 class="section-title">Skills &amp; Tools</h2>
         </div>
-    </footer>
+      </div>
 
-    <script src="script.js"></script>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Programming Languages</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Python</span>
+            <span class="skill-pill">C++</span>
+            <span class="skill-pill">SQL</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3>AI, NLP &amp; LLMs</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Hugging Face Transformers</span>
+            <span class="skill-pill">Fine-Tuning (AraBERT, CAMeLBERT)</span>
+            <span class="skill-pill">RAG</span>
+            <span class="skill-pill">Prompt Engineering</span>
+            <span class="skill-pill">Ollama (Llama 3.2)</span>
+            <span class="skill-pill">BERT-SQuAD2 QA</span>
+            <span class="skill-pill">Topic Modeling (LDA/LSA/NMF)</span>
+            <span class="skill-pill">Computer Vision (YOLO)</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3>ML &amp; Data Science</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">PyTorch</span>
+            <span class="skill-pill">Scikit-Learn</span>
+            <span class="skill-pill">Pandas</span>
+            <span class="skill-pill">NumPy</span>
+            <span class="skill-pill">NLTK</span>
+            <span class="skill-pill">Gensim</span>
+            <span class="skill-pill">Imbalanced-Learn (SMOTE)</span>
+            <span class="skill-pill">Matplotlib &amp; Seaborn</span>
+            <span class="skill-pill">Streamlit</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3>Cloud, MLOps &amp; Tools</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Microsoft Azure AI</span>
+            <span class="skill-pill">Oracle Cloud (OCI)</span>
+            <span class="skill-pill">MLflow</span>
+            <span class="skill-pill">ONNX Runtime</span>
+            <span class="skill-pill">Git &amp; GitHub</span>
+            <span class="skill-pill">Jupyter &amp; Colab</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3>Core CS &amp; Engineering</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Data Structures &amp; Algorithms</span>
+            <span class="skill-pill">Object-Oriented Programming</span>
+            <span class="skill-pill">Leak-Free Pipelines</span>
+            <span class="skill-pill">Cross-Validation</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <h3>Languages</h3>
+          <div class="skill-pills">
+            <span class="skill-pill">Arabic (Native)</span>
+            <span class="skill-pill">English (Professional Working / B2)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CREDENTIALS ==================== -->
+  <section class="section" id="credentials">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Verified Credentials</div>
+          <h2 class="section-title">Courses &amp; Certifications</h2>
+        </div>
+      </div>
+
+      <div class="certs-grid">
+        <a href="https://github.com/Ibrahim-mosbah/ITI-Applied-AI-Development-Level02" target="_blank" rel="noopener" class="cert-card reveal">
+          <div>
+            <div class="cert-issuer">INFORMATION TECHNOLOGY INSTITUTE (ITI)</div>
+            <h3>Applied AI Development: Computer Vision, NLP, LLMs, and RAG (Level 02)</h3>
+            <div class="cert-meta">120 Conducted Hours &bull; Nov 2026</div>
+          </div>
+          <span class="metric-pill">Verified &nearr;</span>
+        </a>
+
+        <div class="cert-card reveal">
+          <div>
+            <div class="cert-issuer">NVIDIA DEEP LEARNING INSTITUTE (DLI)</div>
+            <h3>Building LLM Applications With Prompt Engineering</h3>
+            <div class="cert-meta">Certificate of Competency &bull; Feb 2026</div>
+          </div>
+          <span class="project-badge">NVIDIA</span>
+        </div>
+
+        <div class="cert-card reveal">
+          <div>
+            <div class="cert-issuer">ITI &times; NVIDIA DLI</div>
+            <h3>NVIDIA DLI Training Program: Generative AI (Beginner Level)</h3>
+            <div class="cert-meta">35 Conducted Hours &bull; Feb 2026</div>
+          </div>
+          <span class="project-badge">ITI</span>
+        </div>
+
+        <div class="cert-card reveal">
+          <div>
+            <div class="cert-issuer">ORACLE</div>
+            <h3>Oracle Cloud Infrastructure 2025 Generative AI Professional</h3>
+            <div class="cert-meta">Cloud Generative AI Certification &bull; 2025</div>
+          </div>
+          <span class="project-badge">Oracle</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section section-alt" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <div class="eyebrow">Get In Touch</div>
+          <h2 class="section-title">Let's Work Together</h2>
+          <p class="section-desc">Looking for an Applied AI / ML Intern, Junior Developer, or custom AI/RAG solution? Send me a direct message below.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-info-card reveal">
+          <div class="contact-item">
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val">ibrahim.mosbah77@gmail.com</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="copyEmailBtn" type="button">Copy</button>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-val">Cairo, Egypt (Remote Worldwide)</div>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <div>
+              <div class="contact-item-label">Profiles</div>
+              <div class="contact-item-val" style="display:flex; gap:14px; margin-top:4px;">
+                <a href="https://www.linkedin.com/in/ibrahimmosbah" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;">LinkedIn</a>
+                <a href="https://github.com/Ibrahim-mosbah" target="_blank" rel="noopener" style="color:var(--accent); text-decoration:underline;">GitHub</a>
+              </div>
+            </div>
+          </div>
+
+          <a href="assets/Ibrahim_Mosbah_AI_CV.pdf" target="_blank" rel="noopener" class="btn btn-primary" style="width:100%; margin-top:8px;">
+            Download Resume (PDF) &darr;
+          </a>
+        </div>
+
+        <div class="contact-form-card reveal">
+          <form id="contactForm" action="https://formsubmit.co/ibrahim.mosbah77@gmail.com" method="POST">
+            <input type="hidden" name="_subject" value="New Portfolio Message — ibrahim-mosbah.github.io" />
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Your Name</label>
+                <input class="form-control" type="text" id="name" name="name" placeholder="Ahmed / Hiring Manager" required />
+              </div>
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input class="form-control" type="email" id="email" name="email" placeholder="you@company.com" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input class="form-control" type="text" id="subject" name="subject" placeholder="AI Internship / Freelance Project Inquiry" required />
+            </div>
+
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea class="form-control" id="message" name="message" placeholder="Tell me about the role or project you have in mind..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%;">
+              Send Message &rarr;
+            </button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Ibrahim Mosbah. Engineered with clean code.</div>
+      <div class="footer-links">
+        <a href="https://github.com/Ibrahim-mosbah" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/ibrahimmosbah" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="assets/Ibrahim_Mosbah_AI_CV.pdf" target="_blank" rel="noopener">CV</a>
+        <a href="#top">Back to top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
 </html>

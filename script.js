@@ -1,123 +1,128 @@
-const textArray = ["Computer Science & AI Student at Zagazig National University | Python & C++ Developer | Aspiring AI Engineer"];
-let textIndex = 0;
-let charIndex = 0;
-const typingDelay = 100;
-const erasingDelay = 50;
-const newTextDelay = 2000;
-const typeWriterElement = document.querySelector(".typewriter");
+// Theme Toggle (Light Mode Default + Persistent Dark Mode)
+const root = document.documentElement;
+const themeToggle = document.getElementById("themeToggle");
+const sunIcon = document.getElementById("sunIcon");
+const moonIcon = document.getElementById("moonIcon");
 
-function type() {
-    if (charIndex < textArray[textIndex].length) {
-        typeWriterElement.textContent += textArray[textIndex].charAt(charIndex);
-        charIndex++;
-        setTimeout(type, typingDelay);
-    } else {
-        setTimeout(erase, newTextDelay);
-    }
+function applyTheme(theme) {
+  root.setAttribute("data-theme", theme);
+  localStorage.setItem("ibrahim-theme", theme);
+  if (sunIcon && moonIcon) {
+    sunIcon.style.display = theme === "dark" ? "block" : "none";
+    moonIcon.style.display = theme === "dark" ? "none" : "block";
+  }
 }
 
-function erase() {
-    if (charIndex > 0) {
-        typeWriterElement.textContent = textArray[textIndex].substring(0, charIndex - 1);
-        charIndex--;
-        setTimeout(erase, erasingDelay);
-    } else {
-        textIndex++;
-        if (textIndex >= textArray.length) textIndex = 0;
-        setTimeout(type, typingDelay + 1100);
-    }
+const savedTheme = localStorage.getItem("ibrahim-theme") || "light";
+applyTheme(savedTheme);
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+  });
 }
 
-document.addEventListener("DOMContentLoaded", function () {
-    if (textArray.length) setTimeout(type, newTextDelay + 250);
+// Mobile Navigation Drawer
+const mobileToggle = document.getElementById("mobileToggle");
+const navLinks = document.getElementById("navLinks");
+
+if (mobileToggle && navLinks) {
+  mobileToggle.addEventListener("click", () => {
+    navLinks.classList.toggle("open");
+  });
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => navLinks.classList.remove("open"));
+  });
+}
+
+// Project Category Filtering
+const filterBtns = document.querySelectorAll(".filter-btn");
+const projectCards = document.querySelectorAll(".project-card");
+
+filterBtns.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterBtns.forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    const cat = btn.dataset.filter;
+
+    projectCards.forEach((card) => {
+      const cats = (card.dataset.category || "").split(" ");
+      if (cat === "all" || cats.includes(cat)) {
+        card.classList.remove("hidden");
+      } else {
+        card.classList.add("hidden");
+      }
+    });
+  });
 });
 
-const scrollElements = document.querySelectorAll('.fade-in-scroll');
-const elementInView = (el, dividend = 1) => {
-    const elementTop = el.getBoundingClientRect().top;
-    return (elementTop <= (window.innerHeight || document.documentElement.clientHeight) / dividend);
-};
-
-const displayScrollElement = (element) => {
-    element.classList.add('visible');
-};
-
-const handleScrollAnimation = () => {
-    scrollElements.forEach((el) => {
-        if (elementInView(el, 1.15)) {
-            displayScrollElement(el);
-        }
-    })
-}
-
-window.addEventListener('scroll', () => {
-    handleScrollAnimation();
-});
-handleScrollAnimation();
-
-const navbar = document.querySelector('.navbar');
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-    } else {
-        if (window.scrollY < 20) navbar.classList.remove('scrolled');
+// Copy Email Helper
+const copyEmailBtn = document.getElementById("copyEmailBtn");
+if (copyEmailBtn) {
+  copyEmailBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText("ibrahim.mosbah77@gmail.com");
+      const orig = copyEmailBtn.textContent;
+      copyEmailBtn.textContent = "Copied!";
+      setTimeout(() => {
+        copyEmailBtn.textContent = orig;
+      }, 1800);
+    } catch {
+      window.location.href = "mailto:ibrahim.mosbah77@gmail.com";
     }
-});
-
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
-const navItems = document.querySelectorAll('.nav-links a');
-
-if (hamburger) {
-    hamburger.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        const icon = hamburger.querySelector('i');
-        if (navLinks.classList.contains('active')) {
-            icon.classList.remove('fa-bars');
-            icon.classList.add('fa-times');
-        } else {
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
-        }
-    });
-
-    navItems.forEach(item => {
-        item.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            const icon = hamburger.querySelector('i');
-            icon.classList.remove('fa-times');
-            icon.classList.add('fa-bars');
-        });
-    });
+  });
 }
 
-// Theme Toggle Logic
-const themeToggle = document.getElementById('theme-toggle');
-const body = document.body;
-const themeIcon = themeToggle ? themeToggle.querySelector('i') : null;
+// Direct Contact Form via FormSubmit.co (AJAX)
+const contactForm = document.getElementById("contactForm");
+const formStatus = document.getElementById("formStatus");
+const submitBtn = document.getElementById("submitBtn");
 
-if (themeToggle && themeIcon) {
-    const currentTheme = localStorage.getItem('theme');
+if (contactForm) {
+  contactForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    formStatus.className = "form-status";
+    formStatus.textContent = "";
+    const origText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Sending...";
 
-    // Initial Setting
-    if (currentTheme === 'light' || (!currentTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
-        body.setAttribute('data-theme', 'light');
-        themeIcon.classList.remove('fa-sun');
-        themeIcon.classList.add('fa-moon');
+    const formData = new FormData(contactForm);
+    try {
+      const res = await fetch("https://formsubmit.co/ajax/ibrahim.mosbah77@gmail.com", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: formData,
+      });
+      if (res.ok) {
+        formStatus.className = "form-status success";
+        formStatus.textContent = "Message sent successfully! Thank you for reaching out — I will reply shortly.";
+        contactForm.reset();
+      } else {
+        throw new Error("Request failed");
+      }
+    } catch {
+      formStatus.className = "form-status error";
+      formStatus.textContent = "Could not send automatically. Please email me directly at ibrahim.mosbah77@gmail.com.";
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = origText;
     }
-
-    // Toggle Action
-    themeToggle.addEventListener('click', () => {
-        if (body.getAttribute('data-theme') === 'light') {
-            body.removeAttribute('data-theme');
-            themeIcon.classList.remove('fa-moon');
-            themeIcon.classList.add('fa-sun');
-            localStorage.setItem('theme', 'dark');
-        } else {
-            body.setAttribute('data-theme', 'light');
-            themeIcon.classList.remove('fa-sun');
-            themeIcon.classList.add('fa-moon');
-            localStorage.setItem('theme', 'light');
-        }
-    });
+  });
 }
+
+// Smooth Scroll Reveal
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.08 }
+);
+
+document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
