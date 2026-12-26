@@ -18,9 +18,114 @@ applyTheme(savedTheme);
 
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
+    themeToggle.classList.remove("spin");
+    void themeToggle.offsetWidth;
+    themeToggle.classList.add("spin");
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
     applyTheme(next);
   });
+}
+
+// Smooth Ripple Micro-Interaction on Buttons & Filter Tabs
+document.querySelectorAll(".btn, .filter-btn").forEach((el) => {
+  el.addEventListener("click", function (e) {
+    const rect = this.getBoundingClientRect();
+    const span = document.createElement("span");
+    const size = Math.max(rect.width, rect.height);
+    span.className = "ripple";
+    span.style.width = span.style.height = `${size}px`;
+    span.style.left = `${e.clientX - rect.left - size / 2}px`;
+    span.style.top = `${e.clientY - rect.top - size / 2}px`;
+    this.appendChild(span);
+    setTimeout(() => span.remove(), 600);
+  });
+});
+
+// Top Scroll Progress Bar
+const scrollProgress = document.getElementById("scrollProgress");
+window.addEventListener("scroll", () => {
+  if (!scrollProgress) return;
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  scrollProgress.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+}, { passive: true });
+
+// Interactive Subtle Neural-Network Graphic Canvas behind Hero
+const heroCanvas = document.getElementById("heroCanvas");
+if (heroCanvas) {
+  const ctx = heroCanvas.getContext("2d");
+  let w, h, nodes = [];
+  const mouse = { x: -9999, y: -9999 };
+
+  function resize() {
+    const rect = heroCanvas.parentElement.getBoundingClientRect();
+    w = heroCanvas.width = rect.width;
+    h = heroCanvas.height = rect.height;
+    const count = Math.min(48, Math.max(22, Math.floor((w * h) / 22000)));
+    nodes = Array.from({ length: count }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: (Math.random() - 0.5) * 0.42,
+      r: 1.6 + Math.random() * 1.4,
+    }));
+  }
+
+  heroCanvas.parentElement.addEventListener("mousemove", (e) => {
+    const rect = heroCanvas.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+  });
+  heroCanvas.parentElement.addEventListener("mouseleave", () => {
+    mouse.x = mouse.y = -9999;
+  });
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    const isDark = root.getAttribute("data-theme") === "dark";
+    const nodeColor = isDark ? "rgba(56, 189, 248, 0.42)" : "rgba(29, 78, 216, 0.28)";
+    const lineRGB = isDark ? "56, 189, 248" : "29, 78, 216";
+
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
+      a.x += a.vx;
+      a.y += a.vy;
+      if (a.x < 0 || a.x > w) a.vx *= -1;
+      if (a.y < 0 || a.y > h) a.vy *= -1;
+
+      const mdx = mouse.x - a.x;
+      const mdy = mouse.y - a.y;
+      const md = Math.hypot(mdx, mdy);
+      if (md < 140 && md > 1) {
+        a.x -= (mdx / md) * 0.6;
+        a.y -= (mdy / md) * 0.6;
+      }
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = nodeColor;
+      ctx.fill();
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const d = Math.hypot(a.x - b.x, a.y - b.y);
+        if (d < 135) {
+          const alpha = (1 - d / 135) * (isDark ? 0.22 : 0.14);
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle = `rgba(${lineRGB}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+    requestAnimationFrame(draw);
+  }
+
+  resize();
+  window.addEventListener("resize", resize);
+  draw();
 }
 
 // Mobile Navigation Drawer
@@ -49,7 +154,9 @@ filterBtns.forEach((btn) => {
     projectCards.forEach((card) => {
       const cats = (card.dataset.category || "").split(" ");
       if (cat === "all" || cats.includes(cat)) {
-        card.classList.remove("hidden");
+        card.classList.remove("hidden", "filter-enter");
+        void card.offsetWidth;
+        card.classList.add("filter-enter");
       } else {
         card.classList.add("hidden");
       }

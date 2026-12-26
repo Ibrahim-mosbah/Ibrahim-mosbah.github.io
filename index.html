@@ -12,6 +12,9 @@
 </head>
 <body>
 
+  <!-- Top Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
   <!-- ==================== NAVBAR ==================== -->
   <header class="navbar">
     <div class="container nav-inner">
@@ -44,19 +47,22 @@
 
   <!-- ==================== HERO ==================== -->
   <section class="hero" id="top">
-    <div class="container">
+    <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+    <div class="container hero-content">
       <div class="hero-grid">
         <div>
           <div class="status-pill">
             <span class="status-dot"></span>
             Open to AI / ML Internships &amp; Freelance Projects
           </div>
+          <div class="hero-eyebrow-line">Engineering AI. Shipping Real Systems.</div>
           <h1 class="hero-title">
-            Engineering Intelligent AI.<br />
-            <span class="highlight">From Models to Production.</span>
+            Ibrahim <span class="highlight">Mosbah.</span>
           </h1>
+          <div class="hero-role-bar">AI Developer &middot; Machine Learning &middot; NLP, LLMs &amp; RAG</div>
           <p class="hero-subtitle">
-            I'm <strong>Ibrahim Mosbah</strong>, an AI &amp; Machine Learning Developer focused on building practical NLP, Arabic Transformer, LLM, and RAG systems — turning raw data and research models into reliable, deployed applications.
+            I turn raw data and modern AI models into reliable, production-ready systems — from Arabic Transformers and grounded local RAG assistants to leak-free ML pipelines deployed to the cloud.
           </p>
           <div class="hero-cta">
             <a href="#projects" class="btn btn-primary">Explore Selected Work &rarr;</a>
@@ -88,16 +94,23 @@
           <div class="profile-meta-top">
             <div>
               <div class="profile-name">Ibrahim Mosbah</div>
-              <div class="profile-loc">Cairo, Egypt &bull; Remote Worldwide</div>
+              <div class="profile-loc">Cairo, Egypt &middot; Available globally</div>
             </div>
             <span class="metric-pill">CS &amp; AI</span>
           </div>
-          <div class="profile-tags">
-            <span class="mini-tag">ITI Level 02</span>
-            <span class="mini-tag">DEPI Microsoft ML</span>
-            <span class="mini-tag">NTI ML</span>
-            <span class="mini-tag">NVIDIA DLI</span>
-            <span class="mini-tag">Oracle Cloud AI</span>
+          <div class="profile-highlights">
+            <div class="ph-row">
+              <span class="ph-label">AI &amp; NLP</span>
+              <span class="ph-val">ITI Level 02 &middot; AraBERT &amp; Local RAG</span>
+            </div>
+            <div class="ph-row">
+              <span class="ph-label">ML Tracks</span>
+              <span class="ph-val">DEPI (Microsoft ML) &middot; NTI Creativa</span>
+            </div>
+            <div class="ph-row">
+              <span class="ph-label">Certified</span>
+              <span class="ph-val">NVIDIA DLI (LLMs) &middot; Oracle Cloud AI</span>
+            </div>
           </div>
         </aside>
       </div>
