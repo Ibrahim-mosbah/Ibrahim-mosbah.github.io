@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ibrahim Mosbah — AI &amp; Machine Learning Developer</title>
   <meta name="description" content="AI & Machine Learning Developer specializing in NLP, Arabic Transformers, LLMs, and RAG systems. Trained across ITI, DEPI, and NTI; NVIDIA DLI & Oracle Cloud Certified." />
+  <!-- Open Graph / Social Sharing Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ibrahim-mosbah.github.io/" />
+  <meta property="og:title" content="Ibrahim Mosbah — AI & Machine Learning Developer" />
+  <meta property="og:description" content="Engineering AI from models to production: ResuMatch AI (uint8 ONNX SBERT), Arabic NLP (AraBERTv02 — 82.3%), Local RAG (Ollama Llama 3.2), and ML Pipelines." />
+  <meta property="og:image" content="https://ibrahim-mosbah.github.io/assets/resumatch_thumb.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ibrahim Mosbah — AI & Machine Learning Developer" />
+  <meta name="twitter:description" content="AI & Machine Learning Developer — NLP, Arabic Transformers, LLMs & RAG. ITI · DEPI · NTI · NVIDIA DLI Certified." />
+  <meta name="twitter:image" content="https://ibrahim-mosbah.github.io/assets/resumatch_thumb.jpg" />
+  <!-- Crisp Custom SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23ffffff' font-family='Arial,sans-serif' font-weight='800' font-size='28'%3EIM%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
@@ -235,7 +247,8 @@
             </div>
             <div class="project-links">
               <a href="https://resumatch-ai-experimental.onrender.com" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Live Demo &nearr;</a>
-              <a href="https://github.com/mazen-wagih-selim/ResuMatch-AI" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Team GitHub</a>
+              <button type="button" class="btn btn-secondary btn-sm case-btn" data-case="resumatch">Case Study</button>
+              <a href="https://github.com/mazen-wagih-selim/ResuMatch-AI" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">Team GitHub</a>
             </div>
           </div>
         </article>
@@ -264,6 +277,7 @@
               </div>
             </div>
             <div class="project-links">
+              <button type="button" class="btn btn-primary btn-sm case-btn" data-case="arabic_nlp">Case Study</button>
               <a href="https://github.com/Ibrahim-mosbah/ITI-Applied-AI-Development-Level02/tree/main/Task-06-ML-Classification-and-Arabic-NLP" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub &nearr;</a>
             </div>
           </div>
@@ -293,6 +307,7 @@
               </div>
             </div>
             <div class="project-links">
+              <button type="button" class="btn btn-primary btn-sm case-btn" data-case="learnhub_rag">Case Study</button>
               <a href="https://github.com/Ibrahim-mosbah/ITI-Applied-AI-Development-Level02/tree/main/Task-07-LLMs-and-RAG-Pipeline" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub &nearr;</a>
             </div>
           </div>
@@ -783,6 +798,24 @@
       </div>
     </div>
   </footer>
+
+  <!-- ==================== CASE STUDY MODAL ==================== -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="modalEyebrow">Engineering Case Study</div>
+          <h3 id="modalTitle">Project Title</h3>
+        </div>
+        <button class="icon-btn" id="modalClose" aria-label="Close case study">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Floating Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">&uarr;</button>
 
   <script src="script.js"></script>
 </body>
